@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reading Analytics - Cấu hình</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 340px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    header span { font-weight: 400; opacity: 0.8; font-size: 11px; display: block; margin-top: 2px; }
+    .section { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
+    .section h2 { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .site-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+    .site-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: white; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 8px 10px; font-size: 12px;
+    }
+    .site-item .domain { color: #334155; font-weight: 500; }
+    .site-item .remove-btn {
+      background: none; border: none; cursor: pointer;
+      color: #ef4444; font-size: 16px; line-height: 1; padding: 0 2px;
+    }
+    .site-item .remove-btn:hover { color: #b91c1c; }
+    .add-row { display: flex; gap: 8px; margin-top: 10px; }
+    .add-row input {
+      flex: 1; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 7px 10px; font-size: 12px; outline: none; background: white;
+    }
+    .add-row input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px #bfdbfe; }
+    .btn {
+      background: #2563eb; color: white; border: none;
+      border-radius: 8px; padding: 7px 14px; font-size: 12px;
+      cursor: pointer; font-weight: 600; white-space: nowrap;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-save { width: 100%; margin-top: 10px; padding: 9px; font-size: 13px; }
+    .status { text-align: center; font-size: 11px; color: #16a34a; margin-top: 8px; height: 14px; }
+    .footer { padding: 10px 16px 14px; }
+    .tag { display: inline-block; background: #eff6ff; color: #2563eb; border-radius: 4px; padding: 1px 6px; font-size: 10px; margin-left: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    📰 Reading Analytics
+    <span>Theo dõi hành vi đọc báo</span>
+  </header>
+
+  <div class="section">
+    <h2>Danh sách website đang theo dõi <span class="tag" id="count">0</span></h2>
+    <ul class="site-list" id="siteList"></ul>
+    <div class="add-row">
+      <input type="text" id="newSiteInput" placeholder="vd: www.baomoi.com" />
+      <button class="btn" onclick="addSite()">+ Thêm</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="btn btn-save" onclick="saveSites()">💾 Lưu cấu hình</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

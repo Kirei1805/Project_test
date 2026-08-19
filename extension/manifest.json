@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Reading Analytics Extension",
+  "version": "1.0",
+  "description": "Thu thập dữ liệu hành vi đọc báo - Full-Stack & AI Engineer Test",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://vnexpress.net/*",
+    "https://dantri.com.vn/*",
+    "https://tuoitre.vn/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://vnexpress.net/*",
+        "https://dantri.com.vn/*",
+        "https://tuoitre.vn/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reading Analytics"
+  }
+}
